@@ -15,15 +15,7 @@ def now_iso():
     """Текущее время в ISO 8601 UTC."""
     # TODO: вернуть datetime.now(timezone.utc).isoformat()
     raise NotImplementedError
-
-
-
-
-
-
-
-
-
+    
 def normalize(title):
     """Нормализация title для сравнения: убрать пробелы и перевести в нижний регистр."""
     # TODO: " ".join(title.split()).lower()
