@@ -17,6 +17,13 @@ def now_iso():
     raise NotImplementedError
 
 
+
+
+
+
+
+
+
 def normalize(title):
     """Нормализация title для сравнения: убрать пробелы и перевести в нижний регистр."""
     # TODO: " ".join(title.split()).lower()
