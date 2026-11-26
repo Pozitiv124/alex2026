@@ -96,11 +96,6 @@ def seed():
 
 
 # Вызов seed() при импорте модуля
-<<<<<<< HEAD
-seed()
-=======
-# seed()
->>>>>>> e2fd22f4dbca663ff27a9681af8a5fd1447bbf9a
 
 @app.get("/tasks")
 def list_tasks():
