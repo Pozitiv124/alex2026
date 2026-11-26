@@ -13,15 +13,9 @@ MAX_PER_PAGE = 100
 
 def now_iso():
     """Текущее время в ISO 8601 UTC."""
-<<<<<<< HEAD
     return datetime.now(timezone.utc).isoformat()
 
 
-=======
-    # TODO: вернуть datetime.now(timezone.utc).isoformat()
-    raise NotImplementedError
-    
->>>>>>> e2fd22f4dbca663ff27a9681af8a5fd1447bbf9a
 def normalize(title):
     """Нормализация title для сравнения: убрать пробелы и перевести в нижний регистр."""
     return " ".join(title.split()).lower()
