@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_field.html" import field %}
+{% block title %}Создание пользователей{% endblock %}
+{% block heading %}Создание учётной записи{% endblock %}
+{% block content %}
+<form method="post">
+    {{ form.hidden_tag() }}
+    {{ field(form.username) }}
+    {{ field(form.password) }}
+    {{ field(form.confirm) }}
+    <p style="font-size:13px;color:#555">
+        Требования к паролю: минимум 8 символов, заглавная и строчная буквы, цифра, специальный символ.
+    </p>
+    {{ form.submit() }}
+</form>
+
+<h2>Пользователи</h2>
+<table>
+    <tr><th>Имя</th><th>Дата регистрации</th><th>Последняя авторизация</th><th>Создал</th></tr>
+    {% for name, u in users.items() %}
+    <tr>
+        <td>{{ name }}</td>
+        <td>{{ u.registered_at }}</td>
+        <td>{{ u.last_login or "—" }}</td>
+        <td>{{ u.created_by or "—" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

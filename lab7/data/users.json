@@ -1,0 +1,8 @@
+{
+    "admin": {
+        "password_hash": "scrypt:32768:8:1$s6TOhELrJq2DYbSf$b06e7411f7c51550405e6301483ed4201dd4f56c2d989d1c93a13f0cb6b05aba68fc758304b103936d7ec6339103385a9fd2fd93ecb0c1d1eccd7cb17c3fd03a",
+        "registered_at": "2026-12-17 13:21:57",
+        "last_login": "2026-12-17 13:22:59",
+        "created_by": null
+    }
+}
