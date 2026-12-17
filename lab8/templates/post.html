@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<h1>{{ post.title }}{% if post.is_private %}<span class="badge">приватная</span>{% endif %}</h1>
+<div class="meta">
+    Автор: <a href="{{ url_for('index', author=post.author_id) }}">{{ post.author.username }}</a> ·
+    Категория: <a href="{{ url_for('index', category=post.category_id) }}">{{ post.category.name }}</a> ·
+    {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}
+    {% if post.tags %}<br>Теги:
+        {% for t in post.tags %}<a href="{{ url_for('index', tag=t.id) }}">#{{ t.name }}</a> {% endfor %}
+    {% endif %}
+</div>
+<p style="white-space: pre-wrap">{{ post.body }}</p>
+
+{% if can_edit %}
+<a href="{{ url_for('post_edit', post_id=post.id) }}">Редактировать</a>
+<form class="inline" method="post" action="{{ url_for('post_delete', post_id=post.id) }}"
+      onsubmit="return confirm('Удалить запись?');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Удалить</button>
+</form>
+{% endif %}
+<p><a href="{{ url_for('index') }}">← Ко всем записям</a></p>
+{% endblock %}

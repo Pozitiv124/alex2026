@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_field.html" import field %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Авторизация</h1>
+<form method="post">
+    {{ form.hidden_tag() }}
+    {{ field(form.username) }}
+    {{ field(form.password) }}
+    {{ form.submit() }}
+</form>
+{% endblock %}

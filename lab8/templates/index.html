@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Записи</h1>
+
+<form method="get" class="filters">
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if c.id == sel.category }}>{{ c.name }}</option>{% endfor %}
+    </select>
+    <select name="author">
+        <option value="">Все авторы</option>
+        {% for a in authors %}<option value="{{ a.id }}" {{ 'selected' if a.id == sel.author }}>{{ a.username }}</option>{% endfor %}
+    </select>
+    <select name="tag">
+        <option value="">Все теги</option>
+        {% for t in tags %}<option value="{{ t.id }}" {{ 'selected' if t.id == sel.tag }}>{{ t.name }}</option>{% endfor %}
+    </select>
+    <button type="submit">Фильтровать</button>
+    <a href="{{ url_for('index') }}">Сбросить</a>
+</form>
+
+{% for p in posts %}
+<div class="post">
+    <h3><a href="{{ url_for('post_view', post_id=p.id) }}">{{ p.title }}</a>
+        {% if p.is_private %}<span class="badge">приватная</span>{% endif %}</h3>
+    <div class="meta">
+        Автор: <a href="{{ url_for('index', author=p.author_id) }}">{{ p.author.username }}</a> ·
+        Категория: <a href="{{ url_for('index', category=p.category_id) }}">{{ p.category.name }}</a> ·
+        {{ p.created_at.strftime('%Y-%m-%d %H:%M') }}
+        {% if p.tags %}<br>Теги:
+            {% for t in p.tags %}<a href="{{ url_for('index', tag=t.id) }}">#{{ t.name }}</a> {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<p>Записей не найдено.</p>
+{% endfor %}
+{% endblock %}

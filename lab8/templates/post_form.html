@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_field.html" import field %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<form method="post">
+    {{ form.hidden_tag() }}
+    {{ field(form.title) }}
+    {{ field(form.body) }}
+    {{ field(form.category_id) }}
+    {{ field(form.tags_text) }}
+    <div class="field">{{ form.is_private() }} {{ form.is_private.label }}</div>
+    {{ form.submit() }}
+</form>
+{% endblock %}

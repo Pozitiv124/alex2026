@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_field.html" import field %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<h1>Регистрация</h1>
+<form method="post">
+    {{ form.hidden_tag() }}
+    {{ field(form.username) }}
+    {{ field(form.password) }}
+    {{ field(form.confirm) }}
+    {{ form.submit() }}
+</form>
+{% endblock %}
