@@ -16,7 +16,7 @@ db.init_app(app)
 CSRFProtect(app)
 
 
-# ---------- вспомогательные функции ----------
+
 
 def init_db():
     """Создаёт таблицы и тестовые данные при первом запуске."""
@@ -94,7 +94,7 @@ def login_required(view):
     return wrapper
 
 
-# ---------- авторизация ----------
+
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -129,7 +129,6 @@ def logout():
     return redirect(url_for("index"))
 
 
-# ---------- посты ----------
 
 @app.route("/")
 def index():
@@ -233,7 +232,7 @@ def post_delete(post_id):
     return redirect(url_for("index"))
 
 
-# ---------- категории и теги (CRUD) ----------
+
 
 def names_list(model, kind, title):
     form = NameForm()
