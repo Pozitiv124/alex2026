@@ -6,9 +6,9 @@ from werkzeug.security import generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
-DB_FILE = os.path.join(DATA_DIR, "users.json")  # единственный файл с данными
+DB_FILE = os.path.join(DATA_DIR, "users.json")  
 
-# Начальная учётная запись администратора (создаётся при первом запуске)
+
 DEFAULT_ADMIN = "admin"
 DEFAULT_ADMIN_PASSWORD = "Admin#2026pass"
 
